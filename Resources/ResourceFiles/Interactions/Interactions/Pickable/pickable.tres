@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="InteractionResource" format=3 uid="uid://fxpkfchdlff0"]
+
+[ext_resource type="Script" uid="uid://bihq3fb4chkbc" path="res://Scripts/Interactable/Conditions/condition_resource.gd" id="1_68ai6"]
+[ext_resource type="Script" uid="uid://bxrrteyqh8pbq" path="res://Scripts/Interactable/Effects/effect_resource.gd" id="2_y3aec"]
+[ext_resource type="Script" uid="uid://2c0r56ablfup" path="res://Scripts/Interactable/Interactions/interaction_resource.gd" id="3_ck77f"]
+[ext_resource type="Script" uid="uid://bvj6jhictbmer" path="res://Scripts/Interactable/Effects/pickup.gd" id="3_y3aec"]
+
+[sub_resource type="Resource" id="Resource_ck77f"]
+script = ExtResource("3_y3aec")
+metadata/_custom_type_script = "uid://bvj6jhictbmer"
+
+[resource]
+script = ExtResource("3_ck77f")
+effects = Array[ExtResource("2_y3aec")]([SubResource("Resource_ck77f")])
+metadata/_custom_type_script = "uid://2c0r56ablfup"

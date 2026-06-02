@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PickupEffect" format=3 uid="uid://c28376jtu6jir"]
+
+[ext_resource type="Script" uid="uid://bvj6jhictbmer" path="res://Scripts/Interactable/Effects/pickup.gd" id="1_6je40"]
+
+[resource]
+script = ExtResource("1_6je40")
+metadata/_custom_type_script = "uid://bvj6jhictbmer"

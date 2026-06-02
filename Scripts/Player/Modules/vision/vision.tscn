@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://daqwiutk58sva"]
+
+[ext_resource type="Script" uid="uid://yddhstu1puxv" path="res://Scripts/Player/Modules/vision/vision.gd" id="1_q1qhq"]
+
+[node name="Vision" type="Node" unique_id=2075172101]
+script = ExtResource("1_q1qhq")

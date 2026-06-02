@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="InteractionResource" format=3 uid="uid://c74h3bdub34fb"]
+
+[ext_resource type="Script" uid="uid://bihq3fb4chkbc" path="res://Scripts/Interactable/Conditions/condition_resource.gd" id="1_r3k1k"]
+[ext_resource type="Script" uid="uid://bxrrteyqh8pbq" path="res://Scripts/Interactable/Effects/effect_resource.gd" id="2_ifbm7"]
+[ext_resource type="Script" uid="uid://inpyitubm0g4" path="res://Scripts/Interactable/Conditions/Door/is_door_open.gd" id="2_v2hm7"]
+[ext_resource type="Script" uid="uid://0xjxlsn1ddoa" path="res://Scripts/Interactable/Conditions/Door/is_door_unlocked.gd" id="3_dpu6v"]
+[ext_resource type="Script" uid="uid://2c0r56ablfup" path="res://Scripts/Interactable/Interactions/interaction_resource.gd" id="3_g75l8"]
+[ext_resource type="Script" uid="uid://bmfu3qdbp2je8" path="res://Scripts/Interactable/Effects/Door/door_close.gd" id="5_3rrqi"]
+
+[sub_resource type="Resource" id="Resource_gu0qa"]
+script = ExtResource("2_v2hm7")
+metadata/_custom_type_script = "uid://inpyitubm0g4"
+
+[sub_resource type="Resource" id="Resource_dw5b8"]
+script = ExtResource("3_dpu6v")
+metadata/_custom_type_script = "uid://0xjxlsn1ddoa"
+
+[sub_resource type="Resource" id="Resource_8hkki"]
+script = ExtResource("5_3rrqi")
+metadata/_custom_type_script = "uid://bmfu3qdbp2je8"
+
+[resource]
+script = ExtResource("3_g75l8")
+conditions = Array[ExtResource("1_r3k1k")]([SubResource("Resource_gu0qa"), SubResource("Resource_dw5b8")])
+effects = Array[ExtResource("2_ifbm7")]([SubResource("Resource_8hkki")])
+metadata/_custom_type_script = "uid://2c0r56ablfup"

@@ -1,0 +1,193 @@
+[gd_scene format=3 uid="uid://dcn7bpd3wmcvi"]
+
+[ext_resource type="Script" uid="uid://p2c807nfirwl" path="res://Scripts/UI/Settings/ui_handler.gd" id="1_owiy1"]
+[ext_resource type="Script" uid="uid://b7ffsxnkfbbbk" path="res://Scripts/UI/Settings/event_handler.gd" id="2_ma1v7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8b3at"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_owiy1"]
+font_size = 24
+
+[node name="Settings" type="Control" unique_id=1380671393]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UIHandler" type="Node" parent="." unique_id=454154087]
+script = ExtResource("1_owiy1")
+
+[node name="EventHandler" type="Node" parent="." unique_id=334177701]
+script = ExtResource("2_ma1v7")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1877141200]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1554293176]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/SettingsContainer" unique_id=1856045038]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Settings"
+label_settings = SubResource("LabelSettings_8b3at")
+horizontal_alignment = 1
+
+[node name="Volume" type="VBoxContainer" parent="MarginContainer/SettingsContainer" unique_id=300815588]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/SettingsContainer/Volume" unique_id=943740419]
+layout_mode = 2
+text = "Sound"
+label_settings = SubResource("LabelSettings_owiy1")
+horizontal_alignment = 1
+
+[node name="MasterVolume" type="HBoxContainer" parent="MarginContainer/SettingsContainer/Volume" unique_id=661772978]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/SettingsContainer/Volume/MasterVolume" unique_id=358791734]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/SettingsContainer/Volume/MasterVolume" unique_id=846885550]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master Volume"
+
+[node name="Spacer2" type="Control" parent="MarginContainer/SettingsContainer/Volume/MasterVolume" unique_id=1251715363]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/SettingsContainer/Volume/MasterVolume" unique_id=761226099]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer3" type="Control" parent="MarginContainer/SettingsContainer/Volume/MasterVolume" unique_id=1918702702]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SFXVolume" type="HBoxContainer" parent="MarginContainer/SettingsContainer/Volume" unique_id=205227656]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/SettingsContainer/Volume/SFXVolume" unique_id=1284956431]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/SettingsContainer/Volume/SFXVolume" unique_id=141099061]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SFX Volume"
+
+[node name="Spacer2" type="Control" parent="MarginContainer/SettingsContainer/Volume/SFXVolume" unique_id=1673791361]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/SettingsContainer/Volume/SFXVolume" unique_id=283438670]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer3" type="Control" parent="MarginContainer/SettingsContainer/Volume/SFXVolume" unique_id=1553356304]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MusicVolume" type="HBoxContainer" parent="MarginContainer/SettingsContainer/Volume" unique_id=1011317064]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/SettingsContainer/Volume/MusicVolume" unique_id=709685782]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/SettingsContainer/Volume/MusicVolume" unique_id=910926726]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music Volume"
+
+[node name="Spacer2" type="Control" parent="MarginContainer/SettingsContainer/Volume/MusicVolume" unique_id=1057689728]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/SettingsContainer/Volume/MusicVolume" unique_id=1048923602]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer3" type="Control" parent="MarginContainer/SettingsContainer/Volume/MusicVolume" unique_id=2028172828]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Controls" type="VBoxContainer" parent="MarginContainer/SettingsContainer" unique_id=1605292060]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="MarginContainer/SettingsContainer/Controls" unique_id=1859815135]
+layout_mode = 2
+text = "Controls"
+label_settings = SubResource("LabelSettings_owiy1")
+horizontal_alignment = 1
+
+[node name="Sensitivity" type="HBoxContainer" parent="MarginContainer/SettingsContainer/Controls" unique_id=1505848388]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/SettingsContainer/Controls/Sensitivity" unique_id=1120280309]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="MarginContainer/SettingsContainer/Controls/Sensitivity" unique_id=417970774]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Sense"
+
+[node name="Spacer2" type="Control" parent="MarginContainer/SettingsContainer/Controls/Sensitivity" unique_id=378407941]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="HSlider" type="HSlider" parent="MarginContainer/SettingsContainer/Controls/Sensitivity" unique_id=579232124]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Spacer3" type="Control" parent="MarginContainer/SettingsContainer/Controls/Sensitivity" unique_id=556640170]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/SettingsContainer" unique_id=1721535440]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.16
+
+[node name="Spacer" type="Control" parent="MarginContainer/SettingsContainer/HBoxContainer" unique_id=1417251104]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="MarginContainer/SettingsContainer/HBoxContainer" unique_id=1594470216]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"
+
+[node name="Spacer2" type="Control" parent="MarginContainer/SettingsContainer/HBoxContainer" unique_id=1631923927]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+
+[node name="ApplyButton" type="Button" parent="MarginContainer/SettingsContainer/HBoxContainer" unique_id=1704205895]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Apply Settings"
+
+[node name="Spacer3" type="Control" parent="MarginContainer/SettingsContainer/HBoxContainer" unique_id=1441027048]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="MarginContainer/SettingsContainer/HBoxContainer/BackButton" to="EventHandler" method="_on_back_button_pressed"]
+[connection signal="pressed" from="MarginContainer/SettingsContainer/HBoxContainer/ApplyButton" to="EventHandler" method="_on_apply_button_pressed"]

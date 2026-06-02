@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="IsTargetCondition" format=3 uid="uid://dofdb4dwkb2sf"]
+
+[ext_resource type="Script" uid="uid://w8w1i5vq13rp" path="res://Scripts/Interactable/Conditions/is_target.gd" id="1_4lxdr"]
+
+[resource]
+script = ExtResource("1_4lxdr")
+metadata/_custom_type_script = "uid://w8w1i5vq13rp"

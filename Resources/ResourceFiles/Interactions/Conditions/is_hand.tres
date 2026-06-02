@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="IsHandCondition" format=3 uid="uid://g02ks4x1u4ka"]
+
+[ext_resource type="Script" uid="uid://c703dlg34dtc8" path="res://Scripts/Interactable/Conditions/is_hand.gd" id="1_f4530"]
+
+[resource]
+script = ExtResource("1_f4530")
+metadata/_custom_type_script = "uid://c703dlg34dtc8"

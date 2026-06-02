@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="InteractionResource" format=3 uid="uid://ybo0mpqwveoe"]
+
+[ext_resource type="Script" uid="uid://bihq3fb4chkbc" path="res://Scripts/Interactable/Conditions/condition_resource.gd" id="1_rwitc"]
+[ext_resource type="Script" uid="uid://blfpmflxy7n56" path="res://Scripts/Interactable/Conditions/is_requirable.gd" id="2_u5pxa"]
+[ext_resource type="Script" uid="uid://w8w1i5vq13rp" path="res://Scripts/Interactable/Conditions/is_target.gd" id="3_un1q5"]
+[ext_resource type="Script" uid="uid://c703dlg34dtc8" path="res://Scripts/Interactable/Conditions/is_hand.gd" id="4_nmg0s"]
+[ext_resource type="Script" uid="uid://bxrrteyqh8pbq" path="res://Scripts/Interactable/Effects/effect_resource.gd" id="4_pcx6f"]
+[ext_resource type="Script" uid="uid://ciodh7lhxw80w" path="res://Scripts/Interactable/Conditions/Door/is_door_locked.gd" id="5_c1npn"]
+[ext_resource type="Script" uid="uid://2c0r56ablfup" path="res://Scripts/Interactable/Interactions/interaction_resource.gd" id="5_nmg0s"]
+[ext_resource type="Script" uid="uid://cbmob7r775c41" path="res://Scripts/Interactable/Effects/Door/door_unlock.gd" id="7_8wqig"]
+
+[sub_resource type="Resource" id="Resource_c1npn"]
+script = ExtResource("2_u5pxa")
+requirable_item = "test_key1"
+metadata/_custom_type_script = "uid://blfpmflxy7n56"
+
+[sub_resource type="Resource" id="Resource_8wqig"]
+script = ExtResource("3_un1q5")
+metadata/_custom_type_script = "uid://w8w1i5vq13rp"
+
+[sub_resource type="Resource" id="Resource_bbt67"]
+script = ExtResource("4_nmg0s")
+metadata/_custom_type_script = "uid://c703dlg34dtc8"
+
+[sub_resource type="Resource" id="Resource_c0l0l"]
+script = ExtResource("5_c1npn")
+metadata/_custom_type_script = "uid://ciodh7lhxw80w"
+
+[sub_resource type="Resource" id="Resource_qarg8"]
+script = ExtResource("7_8wqig")
+metadata/_custom_type_script = "uid://cbmob7r775c41"
+
+[resource]
+script = ExtResource("5_nmg0s")
+conditions = Array[ExtResource("1_rwitc")]([SubResource("Resource_c1npn"), SubResource("Resource_8wqig"), SubResource("Resource_bbt67"), SubResource("Resource_c0l0l")])
+effects = Array[ExtResource("4_pcx6f")]([SubResource("Resource_qarg8")])
+metadata/_custom_type_script = "uid://2c0r56ablfup"

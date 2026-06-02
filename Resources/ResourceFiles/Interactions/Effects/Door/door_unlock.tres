@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DoorUnlockEffect" format=3 uid="uid://dkbnmkwhob78n"]
+
+[ext_resource type="Script" uid="uid://cbmob7r775c41" path="res://Scripts/Interactable/Effects/Door/door_unlock.gd" id="1_33mqk"]
+
+[resource]
+script = ExtResource("1_33mqk")
+metadata/_custom_type_script = "uid://cbmob7r775c41"

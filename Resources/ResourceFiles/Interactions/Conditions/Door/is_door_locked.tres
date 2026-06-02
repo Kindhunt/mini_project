@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="IsDoorLockedCondition" format=3 uid="uid://bbffn21uywgx0"]
+
+[ext_resource type="Script" uid="uid://ciodh7lhxw80w" path="res://Scripts/Interactable/Conditions/Door/is_door_locked.gd" id="1_c8asx"]
+
+[resource]
+script = ExtResource("1_c8asx")
+metadata/_custom_type_script = "uid://ciodh7lhxw80w"

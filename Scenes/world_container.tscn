@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://b82f8nsqkxpt2"]
+
+[ext_resource type="PackedScene" uid="uid://brtqvsv8j6sdk" path="res://Scenes/player.tscn" id="1_lih22"]
+[ext_resource type="Texture2D" uid="uid://t4rv5sv4m3ya" path="res://addons/proto-csgs/textures/dark/texture_02.png" id="2_jtc82"]
+[ext_resource type="Texture2D" uid="uid://c12rgicks8vt4" path="res://addons/proto-csgs/textures/dark/texture_08.png" id="3_fi1u2"]
+[ext_resource type="Texture2D" uid="uid://coumdwcedissn" path="res://addons/proto-csgs/textures/orange/texture_02.png" id="4_y445t"]
+[ext_resource type="PackedScene" uid="uid://bsix140i1nu57" path="res://Scenes/Items/door.tscn" id="5_jtc82"]
+[ext_resource type="PackedScene" uid="uid://brby0m5n341wv" path="res://Scenes/Items/key.tscn" id="6_fi1u2"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_lih22"]
+sky_top_color = Color(0.10364299, 0.24241596, 0.8046429, 1)
+sky_horizon_color = Color(0.32584438, 0.5891498, 0.8112301, 1)
+ground_bottom_color = Color(0.17154518, 0.1788195, 0.1480462, 1)
+ground_horizon_color = Color(0.3254902, 0.5882353, 0.8117647, 1)
+
+[sub_resource type="Sky" id="Sky_jtc82"]
+sky_material = SubResource("ProceduralSkyMaterial_lih22")
+
+[sub_resource type="Environment" id="Environment_fi1u2"]
+background_mode = 2
+sky = SubResource("Sky_jtc82")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1o7q1"]
+albedo_texture = ExtResource("2_jtc82")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t1834"]
+albedo_texture = ExtResource("3_fi1u2")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ytsxg"]
+albedo_texture = ExtResource("4_y445t")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_omvvy"]
+albedo_texture = ExtResource("4_y445t")
+
+[node name="WorldContainer" type="Node3D" unique_id=240263405]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1576849647]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1000682008]
+environment = SubResource("Environment_fi1u2")
+
+[node name="Player" parent="." unique_id=1591184575 instance=ExtResource("1_lih22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=684372327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+material_override = SubResource("StandardMaterial3D_1o7q1")
+use_collision = true
+size = Vector3(57, 1, 65)
+material = SubResource("StandardMaterial3D_t1834")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1631667196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 5.5, -1.5)
+material_override = SubResource("StandardMaterial3D_ytsxg")
+use_collision = true
+size = Vector3(1, 12, 8)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="." unique_id=798802995]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1, 5.5, 7.5)
+material_override = SubResource("StandardMaterial3D_omvvy")
+use_collision = true
+size = Vector3(1, 12, 8)
+
+[node name="Door" parent="." unique_id=1240206288 instance=ExtResource("5_jtc82")]
+transform = Transform3D(0.3999999, 0, 0, 0, 0.39999998, 0, 0, 0, 0.3999999, -0.69949985, -0.5000002, -2.1893811)
+
+[node name="Key" parent="." unique_id=111864403 instance=ExtResource("6_fi1u2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2222762, 0, -0.7391465)

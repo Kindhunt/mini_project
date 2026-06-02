@@ -1,0 +1,131 @@
+[gd_scene format=4 uid="uid://bsix140i1nu57"]
+
+[ext_resource type="Script" uid="uid://ci8uf3j3tneb4" path="res://Scripts/Interactable/Interactables/door.gd" id="1_cwyom"]
+[ext_resource type="Script" uid="uid://baawg10gimu41" path="res://Scripts/Interactable/interaction_property.gd" id="2_52g5l"]
+[ext_resource type="AudioStream" uid="uid://cogt1jl6a6fjl" path="res://Resources/Audio/SFX/door_open.mp3" id="2_avxou"]
+[ext_resource type="AudioStream" uid="uid://bh54tus1u2856" path="res://Resources/Audio/SFX/door_close.mp3" id="3_ycuyu"]
+[ext_resource type="AudioStream" uid="uid://bvth3s0up3e3u" path="res://Resources/Audio/SFX/door_unlock.mp3" id="4_ad0md"]
+[ext_resource type="AudioStream" uid="uid://b4hhee6f8ttnj" path="res://Resources/Audio/SFX/locked_door.mp3" id="5_xj0fo"]
+[ext_resource type="Script" uid="uid://2c0r56ablfup" path="res://Scripts/Interactable/Interactions/interaction_resource.gd" id="7_f2xrd"]
+[ext_resource type="Resource" uid="uid://b6rnm3gcsq78n" path="res://Resources/ResourceFiles/Interactions/Interactions/Door/open_door.tres" id="8_bqvw2"]
+[ext_resource type="Resource" uid="uid://c74h3bdub34fb" path="res://Resources/ResourceFiles/Interactions/Interactions/Door/close_door.tres" id="9_ino0d"]
+[ext_resource type="Resource" uid="uid://ybo0mpqwveoe" path="res://Resources/ResourceFiles/Interactions/Interactions/Door/unlock_door.tres" id="10_m2n52"]
+[ext_resource type="Resource" uid="uid://ckl5rrafwar42" path="res://Resources/ResourceFiles/Interactions/Interactions/Door/fail_door.tres" id="11_1g5yb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wmn44"]
+resource_name = "Material"
+cull_mode = 2
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+roughness = 0.5
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_80qmn"]
+_surfaces = [{
+"aabb": AABB(0, -2.2351742e-07, -0.39999995, 4, 7.76, 0.7999999),
+"format": 34896613377,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAwACAAEAAAAEAAEAAwAFAAIABQAAAAIABgAEAAAABQAGAAAABwABAAQABwADAAEABgAHAAQABQADAAcABQAHAAYA"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 8,
+"vertex_data": PackedByteArray("/////wAAAAAAAP////8AAAAA//8AAAAAAAAAAP//AAD///////8AAAAAAAAAAAAA//8AAAAAAAD//wAA//8AAA==")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_idb48"]
+resource_name = "testdoor_Cube"
+_surfaces = [{
+"aabb": AABB(0, -2.2351742e-07, -0.39999995, 4, 7.76, 0.7999999),
+"attribute_data": PackedByteArray("/5//f//f/z//3/9//5//P/9f/z//nwAA/5//P/9fAAD/X////5//v/+f////X/+//x//f/9f/z//X/9//x//P/9f/3//n/8//5//f/9f/z//X/+//5//f/+f/7//X/9/"),
+"format": 34896613399,
+"index_count": 36,
+"index_data": PackedByteArray("AAABAAIAAAADAAEABAAFAAYABAAHAAUACAAJAAoACAALAAkADAANAA4ADAAPAA0AEAARABIAEAATABEAFAAVABYAFAAXABUA"),
+"material": SubResource("StandardMaterial3D_wmn44"),
+"name": "Material",
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("/////wAA//8AAP///////wAA//8AAP///////////////wAA////vwAA//////+//////////78AAAAA////vwAAAAD//1TVAAD//wAAVNUAAP////9U1QAAAAAAAFTVAAAAAAAA/7///wAA////v///AAAAAP+/AAAAAP///7///wAAAABU1f///////1TV/////wAAVNX//wAA//9U1QAAAAAAAP///////wAA//8AAP//AAD/////AAAAAP///3//v/9//7//f/+//3//v/////////////////////9U1VTVVNVU1VTVVNVU1VTVAAD/fwAA/38AAP9/AAD/f6oqqiqqKqoqqiqqKqoqqir/v/+//7//v/+//7//v/+/")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_80qmn")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uy5i4"]
+data = PackedVector3Array(4, 7.76, -0.39999995, 0, 7.76, 0.39999995, 0, 7.76, -0.39999995, 4, 7.76, -0.39999995, 4, 7.76, 0.39999995, 0, 7.76, 0.39999995, 4, -2.2351742e-07, 0.39999995, 0, 7.76, 0.39999995, 4, 7.76, 0.39999995, 4, -2.2351742e-07, 0.39999995, 0, -2.2351742e-07, 0.39999995, 0, 7.76, 0.39999995, 0, -2.2351742e-07, 0.39999995, 0, 7.76, -0.39999995, 0, 7.76, 0.39999995, 0, -2.2351742e-07, 0.39999995, 0, -2.2351742e-07, -0.39999995, 0, 7.76, -0.39999995, 0, -2.2351742e-07, -0.39999995, 4, -2.2351742e-07, 0.39999995, 4, -2.2351742e-07, -0.39999995, 0, -2.2351742e-07, -0.39999995, 0, -2.2351742e-07, 0.39999995, 4, -2.2351742e-07, 0.39999995, 4, -2.2351742e-07, -0.39999995, 4, 7.76, 0.39999995, 4, 7.76, -0.39999995, 4, -2.2351742e-07, -0.39999995, 4, -2.2351742e-07, 0.39999995, 4, 7.76, 0.39999995, 0, -2.2351742e-07, -0.39999995, 4, 7.76, -0.39999995, 0, 7.76, -0.39999995, 0, -2.2351742e-07, -0.39999995, 4, -2.2351742e-07, -0.39999995, 4, 7.76, -0.39999995)
+
+[sub_resource type="Animation" id="Animation_52g5l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_b5a1l"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.43333334, 0.5),
+"transitions": PackedFloat32Array(1.8660663, 0.7578583, 2.0705302),
+"update": 0,
+"values": [Vector3(0, 1.5707964, 0), Vector3(0, 0.26179937, 0), Vector3(0, -5.5879365e-08, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_sqon4"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 0.5),
+"transitions": PackedFloat32Array(1.866066, 0.6372803, 2.6390162),
+"update": 0,
+"values": [Vector3(0, 1.8626455e-08, 0), Vector3(0, 1.3089969, 0), Vector3(0, 1.5707964, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_avxou"]
+_data = {
+&"RESET": SubResource("Animation_52g5l"),
+&"close": SubResource("Animation_b5a1l"),
+&"open": SubResource("Animation_sqon4")
+}
+
+[node name="Door" type="StaticBody3D" unique_id=1240206288]
+transform = Transform3D(0.3999999, 0, 0, 0, 0.39999998, 0, 0, 0, 0.3999999, 0, 0, 0)
+script = ExtResource("1_cwyom")
+open_sound = ExtResource("2_avxou")
+close_sound = ExtResource("3_ycuyu")
+unlock_sound = ExtResource("4_ad0md")
+locked_sound = ExtResource("5_xj0fo")
+
+[node name="door" type="MeshInstance3D" parent="." unique_id=1176235167]
+mesh = SubResource("ArrayMesh_idb48")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1212067226]
+shape = SubResource("ConcavePolygonShape3D_uy5i4")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=266075554]
+transform = Transform3D(2.5000007, 0, 0, 0, 2.5000005, 0, 0, 0, 2.5000007, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=318382098]
+libraries/ = SubResource("AnimationLibrary_avxou")
+
+[node name="InteractionProperty" type="Node" parent="." unique_id=153272714]
+script = ExtResource("2_52g5l")
+interactions = Array[ExtResource("7_f2xrd")]([ExtResource("8_bqvw2"), ExtResource("9_ino0d"), ExtResource("10_m2n52"), ExtResource("11_1g5yb")])
+metadata/_custom_type_script = "uid://baawg10gimu41"

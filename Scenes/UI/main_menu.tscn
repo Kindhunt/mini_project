@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://dyosovphqvg3u"]
+
+[ext_resource type="Script" uid="uid://t1ant5q8nxrc" path="res://Scripts/UI/Menus/MainMenu/ui_handler.gd" id="1_i2xx2"]
+[ext_resource type="Script" uid="uid://cl0gl2mhkmljg" path="res://Scripts/UI/Menus/MainMenu/main_menu.gd" id="1_mrfpk"]
+[ext_resource type="Script" uid="uid://ce4fc0xx5x26j" path="res://Scripts/UI/Menus/MainMenu/event_handler.gd" id="2_o14dv"]
+[ext_resource type="PackedScene" uid="uid://dcn7bpd3wmcvi" path="res://Scenes/UI/settings.tscn" id="3_o14dv"]
+[ext_resource type="PackedScene" uid="uid://b2v5ed7f30jg0" path="res://Scenes/UI/saves.tscn" id="4_u7lva"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_36iwh"]
+font_size = 32
+
+[node name="MainMenu" type="Control" unique_id=1476290224]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mrfpk")
+
+[node name="UIHandler" type="Node" parent="." unique_id=649717681]
+script = ExtResource("1_i2xx2")
+
+[node name="EventHandler" type="Node" parent="." unique_id=1524548721]
+script = ExtResource("2_o14dv")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=623208862]
+custom_minimum_size = Vector2(300, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.5
+offset_top = -104.5
+offset_right = 111.5
+offset_bottom = 104.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1263701746]
+layout_mode = 2
+size_flags_vertical = 6
+text = "Sank in dream"
+label_settings = SubResource("LabelSettings_36iwh")
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=1752704082]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Start"
+
+[node name="SavesButton" type="Button" parent="VBoxContainer" unique_id=2141958965]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Saves"
+
+[node name="SettingsButton" type="Button" parent="VBoxContainer" unique_id=211476626]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Settings"
+
+[node name="ExitButton" type="Button" parent="VBoxContainer" unique_id=97918612]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Exit"
+
+[node name="Settings" parent="." unique_id=1380671393 instance=ExtResource("3_o14dv")]
+visible = false
+layout_mode = 1
+
+[node name="Saves" parent="." unique_id=1868647499 instance=ExtResource("4_u7lva")]
+visible = false
+layout_mode = 1

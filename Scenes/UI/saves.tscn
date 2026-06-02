@@ -1,0 +1,123 @@
+[gd_scene format=3 uid="uid://b2v5ed7f30jg0"]
+
+[ext_resource type="Script" uid="uid://dapespo724da7" path="res://Scripts/UI/Saves/ui_handler.gd" id="1_xj5je"]
+[ext_resource type="Script" uid="uid://bng8cohi86sn1" path="res://Scripts/UI/Saves/event_handler.gd" id="2_3l3rm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ehlpt"]
+font_size = 24
+
+[node name="Saves" type="Control" unique_id=1868647499]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="UIHandler" type="Node" parent="." unique_id=270314223]
+script = ExtResource("1_xj5je")
+
+[node name="EventHandler" type="Node" parent="." unique_id=1761850479]
+script = ExtResource("2_3l3rm")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=611966223]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=2130484915]
+layout_mode = 2
+theme_override_constants/separation = 50
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=300107451]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="Save1" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1311799593]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/Save1" unique_id=1354367372]
+layout_mode = 2
+text = "Save 1"
+label_settings = SubResource("LabelSettings_ehlpt")
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/Save1" unique_id=1851164471]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 6.0
+
+[node name="LoadButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Save1" unique_id=358653719]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Load"
+
+[node name="Save2" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1737046882]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/Save2" unique_id=1487788533]
+layout_mode = 2
+text = "Save 2"
+label_settings = SubResource("LabelSettings_ehlpt")
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/Save2" unique_id=1450577709]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 6.0
+
+[node name="LoadButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Save2" unique_id=1974700304]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Load"
+
+[node name="Save3" type="VBoxContainer" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=981843379]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer/Save3" unique_id=1628104067]
+layout_mode = 2
+text = "Save 3"
+label_settings = SubResource("LabelSettings_ehlpt")
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="MarginContainer/VBoxContainer/HBoxContainer/Save3" unique_id=664191874]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 6.0
+
+[node name="LoadButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/Save3" unique_id=1641545147]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Load"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=909810864]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1495567330]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=977685300]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back"
+
+[node name="Spacer2" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1648088261]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer2/BackButton" to="EventHandler" method="_on_back_button_pressed"]

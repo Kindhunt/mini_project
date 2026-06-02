@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DoorFailEffect" format=3 uid="uid://u84bqvqk5wca"]
+
+[ext_resource type="Script" uid="uid://byc2wfqq81t6" path="res://Scripts/Interactable/Effects/Door/door_fail.gd" id="1_p7wao"]
+
+[resource]
+script = ExtResource("1_p7wao")
+metadata/_custom_type_script = "uid://byc2wfqq81t6"

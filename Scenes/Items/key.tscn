@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://brby0m5n341wv"]
+
+[ext_resource type="Script" uid="uid://bd0bjie5prutj" path="res://Scripts/Interactable/Interactables/pickable.gd" id="1_675al"]
+[ext_resource type="Script" uid="uid://baawg10gimu41" path="res://Scripts/Interactable/interaction_property.gd" id="1_n77a6"]
+[ext_resource type="Script" uid="uid://200fyc8jxuah" path="res://Scripts/Interactable/item_data.gd" id="2_vfxm1"]
+[ext_resource type="Script" uid="uid://2c0r56ablfup" path="res://Scripts/Interactable/Interactions/interaction_resource.gd" id="4_dgwd8"]
+[ext_resource type="Resource" uid="uid://fxpkfchdlff0" path="res://Resources/ResourceFiles/Interactions/Interactions/Pickable/pickable.tres" id="5_fgs3q"]
+
+[sub_resource type="Resource" id="Resource_dgwd8"]
+script = ExtResource("2_vfxm1")
+item_id = "test_key1"
+title = "Key"
+description = "test desc"
+metadata/_custom_type_script = "uid://200fyc8jxuah"
+
+[sub_resource type="BoxMesh" id="BoxMesh_d5hcr"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_675al"]
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="Key" type="RigidBody3D" unique_id=111864403]
+script = ExtResource("1_675al")
+item_data = SubResource("Resource_dgwd8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1975954671]
+mesh = SubResource("BoxMesh_d5hcr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1487535554]
+shape = SubResource("BoxShape3D_675al")
+
+[node name="InteractionProperty" type="Node" parent="." unique_id=1656115146]
+script = ExtResource("1_n77a6")
+interactions = Array[ExtResource("4_dgwd8")]([ExtResource("5_fgs3q")])
+metadata/_custom_type_script = "uid://baawg10gimu41"

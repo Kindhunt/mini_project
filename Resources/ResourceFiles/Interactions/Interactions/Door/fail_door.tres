@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="InteractionResource" format=3 uid="uid://ckl5rrafwar42"]
+
+[ext_resource type="Script" uid="uid://bihq3fb4chkbc" path="res://Scripts/Interactable/Conditions/condition_resource.gd" id="1_x5yof"]
+[ext_resource type="Script" uid="uid://bxrrteyqh8pbq" path="res://Scripts/Interactable/Effects/effect_resource.gd" id="2_qdbum"]
+[ext_resource type="Script" uid="uid://ciodh7lhxw80w" path="res://Scripts/Interactable/Conditions/Door/is_door_locked.gd" id="2_qg3c6"]
+[ext_resource type="Script" uid="uid://2c0r56ablfup" path="res://Scripts/Interactable/Interactions/interaction_resource.gd" id="3_qg3c6"]
+[ext_resource type="Script" uid="uid://byc2wfqq81t6" path="res://Scripts/Interactable/Effects/Door/door_fail.gd" id="4_m7x32"]
+
+[sub_resource type="Resource" id="Resource_q4mlx"]
+script = ExtResource("2_qg3c6")
+metadata/_custom_type_script = "uid://ciodh7lhxw80w"
+
+[sub_resource type="Resource" id="Resource_l1j5a"]
+script = ExtResource("4_m7x32")
+metadata/_custom_type_script = "uid://byc2wfqq81t6"
+
+[resource]
+script = ExtResource("3_qg3c6")
+conditions = Array[ExtResource("1_x5yof")]([SubResource("Resource_q4mlx")])
+effects = Array[ExtResource("2_qdbum")]([SubResource("Resource_l1j5a")])
+metadata/_custom_type_script = "uid://2c0r56ablfup"

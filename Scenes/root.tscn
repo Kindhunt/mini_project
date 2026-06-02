@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bcm6bpvlqmrwn"]
+
+[ext_resource type="Script" uid="uid://dgv4dogneuyxo" path="res://Scripts/root.gd" id="1_8pvmw"]
+[ext_resource type="PackedScene" uid="uid://b82f8nsqkxpt2" path="res://Scenes/world_container.tscn" id="1_i04dx"]
+[ext_resource type="PackedScene" uid="uid://lv4u76hcluda" path="res://Scenes/UI/in_game_menu.tscn" id="3_vnucn"]
+
+[node name="Root" type="Node3D" unique_id=1356735117]
+process_mode = 3
+script = ExtResource("1_8pvmw")
+
+[node name="EventHandler" type="Node" parent="." unique_id=1798815260]
+
+[node name="WorldContainer" parent="." unique_id=240263405 instance=ExtResource("1_i04dx")]
+process_mode = 1
+
+[node name="InGameMenu" parent="." unique_id=902404345 instance=ExtResource("3_vnucn")]
+visible = false

@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://brtqvsv8j6sdk"]
+
+[ext_resource type="Script" uid="uid://bm638vwuetqhe" path="res://Scripts/Player/Modules/movement/movement_handler.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://b0wgobjjnx3mi" path="res://Scripts/Player/Modules/vision/vision_handler.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://b6qqbla71asih" path="res://Scripts/Player/Modules/interaction/interaction_handler.gd" id="4_vgqql"]
+[ext_resource type="PackedScene" uid="uid://cihx48ww7s3ol" path="res://Scenes/UI/inventory_ui.tscn" id="6_3smsa"]
+[ext_resource type="Script" uid="uid://cfrhfvhx4yo2e" path="res://Scripts/Player/Modules/inventory/inventory_handler.gd" id="6_x3wgy"]
+
+[sub_resource type="GDScript" id="GDScript_fkybt"]
+script/source = "extends Entity
+
+const SPEED = 10.0
+const JUMP_VELOCITY = 7.5
+const SENSE = 30
+
+var movement = load_module(\"movement\")
+var vision = load_module(\"vision\")
+var inventory = load_module(\"inventory\")
+var interaction = load_module(\"interaction\")
+
+var ctx: PlayerContext
+
+func _ready() -> void:
+	ctx = PlayerContext.new()
+	ctx.current_entity = self
+	
+func _physics_process(_delta: float) -> void:
+	move_and_slide()
+	
+"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cvnsp"]
+
+[node name="Player" type="CharacterBody3D" unique_id=1591184575]
+script = SubResource("GDScript_fkybt")
+
+[node name="Handlers" type="Node" parent="." unique_id=1606033641]
+
+[node name="MovementHandler" type="Node" parent="Handlers" unique_id=2076034144]
+script = ExtResource("2_cvnsp")
+
+[node name="VisionHandler" type="Node" parent="Handlers" unique_id=1734629451]
+script = ExtResource("3_6t5aa")
+
+[node name="InventoryHandler" type="Node" parent="Handlers" unique_id=383293486]
+script = ExtResource("6_x3wgy")
+
+[node name="InteractionHandler" type="Node" parent="Handlers" unique_id=969673759]
+script = ExtResource("4_vgqql")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=196533865]
+shape = SubResource("CapsuleShape3D_cvnsp")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=86667474]
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1296173333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Ray" type="RayCast3D" parent="Camera" unique_id=1664367122]
+transform = Transform3D(1, 0, 0, 0, -2.1855695e-07, -1, 0, 5, -4.371139e-08, 0, 0, 0)
+collision_mask = 3
+
+[node name="Hand" type="Node3D" parent="Camera" unique_id=821329132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38162643, -0.21295154, -0.70611894)
+
+[node name="Control" type="Control" parent="." unique_id=1556819010 groups=["PlayerGUI"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control" unique_id=1313495089]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InventoryUI" parent="Control" unique_id=1241992225 instance=ExtResource("6_3smsa")]
+visible = false
+layout_mode = 1

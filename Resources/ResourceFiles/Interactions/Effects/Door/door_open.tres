@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="DoorOpenEffect" format=3 uid="uid://bphenn0japyms"]
+
+[ext_resource type="Script" uid="uid://btvub2hd5m600" path="res://Scripts/Interactable/Effects/Door/door_open.gd" id="1_6ktlh"]
+
+[resource]
+script = ExtResource("1_6ktlh")
+metadata/_custom_type_script = "uid://btvub2hd5m600"

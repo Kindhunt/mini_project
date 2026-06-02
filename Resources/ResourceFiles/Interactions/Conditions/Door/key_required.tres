@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="IsRequirableCondition" format=3 uid="uid://dghhgxe1gx8cw"]
+
+[ext_resource type="Script" uid="uid://blfpmflxy7n56" path="res://Scripts/Interactable/Conditions/is_requirable.gd" id="1_1pths"]
+
+[resource]
+script = ExtResource("1_1pths")
+requirable_item = "test_key1"
+metadata/_custom_type_script = "uid://blfpmflxy7n56"

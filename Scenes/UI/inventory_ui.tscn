@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://cihx48ww7s3ol"]
+
+[ext_resource type="Script" uid="uid://bboxpwni8yie0" path="res://Scripts/UI/Inventory/inventory_ui.gd" id="1_o62ck"]
+[ext_resource type="Script" uid="uid://cufyhem07kpv0" path="res://Scripts/UI/Inventory/ui_handler.gd" id="2_sfqc8"]
+[ext_resource type="Script" uid="uid://boxtufkfda6co" path="res://Scripts/UI/Inventory/event_handler.gd" id="3_kyjlm"]
+[ext_resource type="Script" uid="uid://gkugl3qbt67x" path="res://Scripts/UI/Inventory/sub_viewport_scene.gd" id="4_sfqc8"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_mucad"]
+font_size = 24
+
+[node name="InventoryUI" type="Control" unique_id=1241992225]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o62ck")
+
+[node name="UIHandler" type="Node" parent="." unique_id=659692888]
+script = ExtResource("2_sfqc8")
+
+[node name="EventHandler" type="Node" parent="." unique_id=1347254532]
+script = ExtResource("3_kyjlm")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1524058850]
+custom_minimum_size = Vector2(600, 600)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -54.0
+offset_top = -41.0
+offset_right = 54.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=2125088885]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="PrevButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=653107487]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Prev"
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=173662097]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 4.0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="VBoxContainer/HBoxContainer/Panel" unique_id=1117110485]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="VBoxContainer/HBoxContainer/Panel/SubViewportContainer" unique_id=1948704152]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(387, 263)
+render_target_update_mode = 4
+
+[node name="SubViewportScene" type="Node3D" parent="VBoxContainer/HBoxContainer/Panel/SubViewportContainer/SubViewport" unique_id=2074723231]
+script = ExtResource("4_sfqc8")
+global_position_value = Vector3(999, 999, 999)
+
+[node name="Camera3D" type="Camera3D" parent="VBoxContainer/HBoxContainer/Panel/SubViewportContainer/SubViewport/SubViewportScene" unique_id=2117688099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.946628e-09, 1)
+
+[node name="ItemHolder" type="Node3D" parent="VBoxContainer/HBoxContainer/Panel/SubViewportContainer/SubViewport/SubViewportScene" unique_id=1590954054]
+transform = Transform3D(0.8660254, -0.5, 0, 0.5, 0.8660254, 0, 0, 0, 1, 0, 2.1855694e-08, 0)
+
+[node name="NextButton" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=929891150]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Next"
+
+[node name="Panel" type="Panel" parent="VBoxContainer" unique_id=270619010]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Panel" unique_id=1706544143]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="VBoxContainer/Panel/VBoxContainer" unique_id=1392157134]
+layout_mode = 2
+text = "Label"
+label_settings = SubResource("LabelSettings_mucad")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer/Panel/VBoxContainer" unique_id=314471844]
+layout_mode = 2
+text = "Sample"
+fit_content = true
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=7664566]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+theme_override_constants/separation = 10
+
+[node name="EquipButton" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=1178330074]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Equip
+"
+
+[node name="UseButton" type="Button" parent="VBoxContainer/HBoxContainer2" unique_id=980309396]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Use
+"
